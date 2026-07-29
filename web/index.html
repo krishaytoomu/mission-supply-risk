@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Supply Risk</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">LOGISTICS READINESS / SYNTHETIC DATA</p>
+      <h1>Mission Supply Risk</h1>
+      <p class="subtitle">A ranked view of delivery risk, inventory pressure, and part criticality.</p>
+    </div>
+    <div class="status"><span></span> Model online</div>
+  </header>
+
+  <main>
+    <section id="metrics" class="metrics" aria-label="Risk summary">
+      <article><span>Shipments</span><strong id="shipments">—</strong></article>
+      <article><span>Critical</span><strong id="critical">—</strong></article>
+      <article><span>High risk</span><strong id="high">—</strong></article>
+      <article><span>Anomalies</span><strong id="anomalies">—</strong></article>
+      <article><span>Model ROC-AUC</span><strong id="auc">—</strong></article>
+    </section>
+
+    <section class="layout">
+      <article class="panel worklist">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PRIORITIZED WORKLIST</p>
+            <h2>Shipments requiring attention</h2>
+          </div>
+          <button id="refresh">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Shipment</th>
+                <th>Part group</th>
+                <th>Supplier</th>
+                <th>Delay</th>
+                <th>Priority</th>
+                <th>Primary drivers</th>
+              </tr>
+            </thead>
+            <tbody id="shipmentRows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <aside class="panel scenario">
+        <p class="eyebrow">SCENARIO LAB</p>
+        <h2>Score a shipment</h2>
+        <p class="hint">Adjust the operational inputs and run the same scoring pipeline used by the worklist.</p>
+        <form id="scenarioForm">
+          <label>Distance <output id="distanceOut">1,800 km</output>
+            <input name="distance_km" type="range" min="40" max="4200" value="1800">
+          </label>
+          <label>Supplier reliability <output id="reliabilityOut">72%</output>
+            <input name="supplier_reliability" type="range" min="45" max="99" value="72">
+          </label>
+          <label>Weather severity <output id="weatherOut">60%</output>
+            <input name="weather_severity" type="range" min="0" max="100" value="60">
+          </label>
+          <div class="form-grid">
+            <label>Border crossings
+              <input name="border_crossings" type="number" min="0" max="10" value="2">
+            </label>
+            <label>Inventory days
+              <input name="inventory_days" type="number" min="0" max="365" value="3">
+            </label>
+            <label>Criticality (1–5)
+              <input name="part_criticality" type="number" min="1" max="5" value="5">
+            </label>
+            <label>Daily demand
+              <input name="demand_rate" type="number" min="0" max="10000" value="18">
+            </label>
+          </div>
+          <label class="checkbox"><input name="expedite" type="checkbox"> Expedite shipment</label>
+          <button type="submit" class="primary">Run risk assessment</button>
+        </form>
+        <div id="scenarioResult" class="result empty">No scenario scored yet.</div>
+      </aside>
+    </section>
+
+    <section class="panel model">
+      <div>
+        <p class="eyebrow">MODEL TRANSPARENCY</p>
+        <h2>What influences predictions</h2>
+        <p class="hint">Relative feature influence from the selected model. This is model behavior, not a causal claim.</p>
+      </div>
+      <div id="importance" class="importance"></div>
+    </section>
+  </main>
+
+  <footer>Portfolio demonstration · Generated records only · Human review required</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
